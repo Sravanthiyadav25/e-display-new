@@ -47,6 +47,13 @@ export default function Layout({ children, pageTitle }) {
       <style>{`
         /* ── Reset & base ── */
         *, *::before, *::after { box-sizing: border-box; }
+        html,
+        body,
+        #root {
+          width: 100%;
+          max-width: 100%;
+          overflow-x: hidden;
+}
 
         /* ── Header ── */
         .edl-header {
@@ -384,7 +391,10 @@ export default function Layout({ children, pageTitle }) {
         /* ── Main & footer ── */
         .edl-main {
           flex: 1;
-          padding: 24px 28px;
+          width: 100%;
+          max-width: 100%;
+          padding: 24px 20px;
+          overflow-x: hidden;
         }
         .edl-footer {
           text-align: center;
@@ -421,7 +431,10 @@ export default function Layout({ children, pageTitle }) {
           /* Show hamburger */
           .edl-hamburger { display: flex; }
 
-          .edl-main { padding: 16px 14px; }
+          .edl-main {
+             width: 100%;
+             padding: 12px;
+        }
           .edl-footer { font-size: 10px; padding: 10px; }
         }
 

@@ -9,6 +9,7 @@ export default function ClassSelect() {
   const [loading, setLoading] = useState(true);
   const [activeDept, setActiveDept] = useState(null);
   const nav = useNavigate();
+  const isMobile = window.innerWidth <= 768;
 
   useEffect(() => {
     classesAPI.getAll()
@@ -44,10 +45,22 @@ export default function ClassSelect() {
         </div>
 
       ) : (
-        <div style={s.pageWrap}>
+        <div
+          style={{
+            ...s.pageWrap,
+            flexDirection: isMobile ? "column" : "row",
+         }}
+       >
 
           {/* ── LEFT: Department sidebar ── */}
-          <aside style={s.sidebar}>
+          <aside
+            style={{
+              ...s.sidebar,
+              width: isMobile ? "100%" : 200,
+              borderRight: isMobile ? "none" : "1.5px solid #e8eaf6",
+              borderBottom: isMobile ? "1px solid #e8eaf6" : "none",
+            }}
+          >
             <div style={s.sidebarLabel}>Departments</div>
             {deptList.map(dept => (
               <button
@@ -144,10 +157,10 @@ const s = {
   linkBtn:      { background: "none", border: "none", color: "#0d47a1", cursor: "pointer", textDecoration: "underline" },
 
   /* ── Layout ── */
-  pageWrap:     { display: "flex", gap: 0, minHeight: "calc(100vh - 180px)", background: "#f0f4f8", borderRadius: 12, overflow: "hidden", border: "1px solid #e0e0e0" },
+  pageWrap:     { display: "flex", flexDirection: "column", gap: 0, minHeight: "calc(100vh - 180px)", background: "#f0f4f8", borderRadius: 12, overflow: "hidden", border: "1px solid #e0e0e0" },
 
   /* ── Sidebar ── */
-  sidebar:      { width: 200, flexShrink: 0, background: "#ffffff", borderRight: "1.5px solid #e8eaf6", padding: "16px 10px", display: "flex", flexDirection: "column", gap: 3 },
+  sidebar:      { width: 100, flexShrink: 0, background: "#ffffff", borderRight: "1.5px solid #e8eaf6", padding: "16px 10px", display: "flex", flexDirection: "column", gap: 3 },
   sidebarLabel: { fontSize: 10, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: "#94a3b8", padding: "0 8px 10px" },
 
   deptBtn:         { display: "flex", alignItems: "center", gap: 9, width: "100%", padding: "10px 10px", borderRadius: 10, border: "none", background: "transparent", cursor: "pointer", textAlign: "left", color: "#475569" },
@@ -158,7 +171,7 @@ const s = {
   deptCountActive: { background: "#e8eaf6", color: "#1a237e" },
 
   /* ── Content ── */
-  content:       { flex: 1, padding: "24px 28px", overflowY: "auto", display: "flex", flexDirection: "column", gap: 24 },
+  content:       { flex: 1, width: "100%",padding: "16x", overflowY: "hidden", overflow: "auto" }, 
   contentHeader: { display: "flex", alignItems: "flex-start", justifyContent: "space-between" },
   contentTitle:  { fontSize: 20, fontWeight: 700, color: "#1a237e" },
   contentSub:    { fontSize: 13, color: "#64748b", marginTop: 3 },
@@ -170,12 +183,12 @@ const s = {
   yearCount:    { fontSize: 12, color: "#94a3b8" },
 
   /* ── Cards ── */
-  classGrid:    { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 },
+  classGrid:    { display: "grid", gridTemplateColumns: "1fr", gap: 12 },
   classCard:    { background: "#fff", borderRadius: 10, padding: 16, boxShadow: "0 2px 8px rgba(0,0,0,0.06)", border: "1px solid #e0e0e0" },
-  classTop:     { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
+  classTop:     { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8, marginBottom: 12 },
   className:    { fontSize: 16, fontWeight: 700, color: "#1a237e" },
   roomBadge:    { background: "#f3e5f5", color: "#7b1fa2", padding: "2px 8px", borderRadius: 10, fontSize: 11 },
-  classActions: { display: "flex", gap: 8 },
+  classActions: { display: "flex", flexDirection: "column", gap: 8 },
   primaryBtn:   { flex: 1, padding: "8px 0", background: "#1a237e", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 12 },
   secondaryBtn: { flex: 1, padding: "8px 0", background: "#fff", color: "#1a237e", border: "1px solid #1a237e", borderRadius: 6, cursor: "pointer", fontSize: 12 },
 };
