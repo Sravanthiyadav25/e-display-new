@@ -9,7 +9,19 @@ export default function ClassSelect() {
   const [loading, setLoading] = useState(true);
   const [activeDept, setActiveDept] = useState(null);
   const nav = useNavigate();
-  const isMobile = window.innerWidth <= 768;
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+useEffect(() => {
+  const handleResize = () => {
+    setIsMobile(window.innerWidth <= 768);
+  };
+
+  window.addEventListener("resize", handleResize);
+
+  return () => {
+    window.removeEventListener("resize", handleResize);
+  };
+}, []);
 
   useEffect(() => {
     classesAPI.getAll()
@@ -87,7 +99,13 @@ export default function ClassSelect() {
           </aside>
 
           {/* ── RIGHT: Classes panel ── */}
-          <main style={s.content}>
+          <main
+            style={{
+              ...s.content,
+              width: "100%",
+              padding: isMobile ? 12 : 24,
+            }}
+          >
             {activeDept && (
               <>
                 {/* Content header */}
@@ -111,7 +129,14 @@ export default function ClassSelect() {
                         <span style={s.yearCount}>{classList.length} rooms</span>
                       </div>
 
-                      <div style={s.classGrid}>
+                      <div
+                        style={{
+                          ...s.classGrid,
+                          gridTemplateColumns: isMobile
+                            ? "1fr"
+                            : "repeat(auto-fill,minmax(220px,1fr))",
+                        }}
+                      >
                         {classList.map(cls => (
                           <div key={cls.id} style={s.classCard}>
                             <div style={s.classTop}>
@@ -120,7 +145,12 @@ export default function ClassSelect() {
                                 Room {cls.room_number || "N/A"}
                               </span>
                             </div>
-                            <div style={s.classActions}>
+                            <div
+                              style={{
+                                ...s.classActions,
+                                flexDirection: isMobile ? "column" : "row",
+                             }}
+                           >
                               <button
                                 onClick={() => nav(`/timetable/${cls.id}/week`)}
                                 style={s.primaryBtn}
